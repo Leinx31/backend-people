@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div id="status">
+
+        </div>
+        <form action="Registro" id="persona-form" class="form">
+            <h1>Formulario de registro</h1>
+            <section class="nombre-section" id="nombre-section" >
+                <label for="nombre" class="label">Nombre</label>
+                <input type="text" class="nombre" id="nombre" name="nombre" placeholder="Cristopher Vega" minlength="3" required>
+            </section>
+            <section class="cedula-section" id="cedula-section" >
+                <label for="cedula" class="label">Cedula</label>
+                <input type="text" class="cedula" id="cedula" name="cedula" placeholder="123456789"  required  pattern="[0-9]{9}"  >
+            </section>
+            <section class="correo-section" id="correo-section">
+                <label for="correo" class="label">Correo electronico</label>
+                <input type="email" class="email" id="correo" name="correo" placeholder="aaaaaa@.com" required>
+                <span class="error-message" id="correo-error"></span>
+            </section>
+            <section class="fecha-section" id="fecha-section">
+            <label for="fecha" class="label">Fecha de nacimiento</label>      
+            <input type="date" class="fecha" id="fecha" name="fechaNacimiento" required >
+            </section>
+            <section class="btn-section" id="btn-section">
+                <button type="submit" class="btn-subir" id="btn-subir">Registrar</button>
+            </section>
+        </form>
+        <div class="container-cards" id="container-cards"></div>
+    </main>
+</body>
+</html>
