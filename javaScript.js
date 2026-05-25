@@ -1,5 +1,6 @@
 
 
+
 const form=document.getElementById('persona-form');
 
 const correoInput=document.getElementById('correo');
@@ -109,3 +110,54 @@ function setStatus(message, type){
     }
 }
 
+async function postPersonas() {
+    const form=document.getElementById('persona-form');
+    const btnSubir=document.getElementById('btn-subir');
+    const btnTexto='Registrar';
+    try{
+        setStatus('Enviando registro ' , 'loading');
+
+        btnSubir.disabled=true;
+        btnSubir.textContent='Enviando'
+
+        const formData= new FormData(form);
+        const data={
+            nombre: formData.get('nombre'),
+            cedula:formData.get('cedula'),
+            correoElectronico:formData.get('correoElectronico'),
+            fechaNacimiento:formData.get('fechaNacimiento')
+        };
+
+        console.log('Enviando datos', data);
+
+        const response = await fetch(, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        if(!response.ok){
+            const errorData=await response.json();
+            throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+        }
+
+        const resultado=await response.json();
+        console.log('Respuesta del servidor: ' , resultado);
+
+        setStatus('Persona registrada', 'success')
+
+        form.reset();
+
+        getPersonas();
+    }catch(error){
+
+         console.error('Error en POST:', error);
+        setStatus(` Error: ${error.message}`, 'error');
+    }finally{
+        btnSubir.disabled = false;
+        btnSubir.textContent = btnTexto;
+    }
+    
+}

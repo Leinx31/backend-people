@@ -8,9 +8,7 @@
 </head>
 <body>
     <main>
-        <div id="status">
-
-        </div>
+       
         <form action="Registro" id="persona-form" class="form">
             <h1>Formulario de registro</h1>
             <section class="nombre-section" id="nombre-section" >
@@ -23,7 +21,7 @@
             </section>
             <section class="correo-section" id="correo-section">
                 <label for="correo" class="label">Correo electronico</label>
-                <input type="email" class="email" id="correo" name="correo" placeholder="aaaaaa@.com" required>
+                <input type="email" class="email" id="correo" name="correoElectronico" placeholder="aaaaaa@.com" required>
                 <span class="error-mensaje" id="correo-error"></span>
             </section>
             <section class="fecha-section" id="fecha-section">
@@ -35,6 +33,9 @@
                 <button type="submit" class="btn-subir" id="btn-subir">Registrar</button>
             </section>
         </form>
+         <div id="status" class="status">
+
+        </div>
         <div class="container-cards" id="container-cards"></div>
     </main>
 

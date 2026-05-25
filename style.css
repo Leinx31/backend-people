@@ -63,3 +63,12 @@ input{
     display: block;
     
 }
+
+.status{
+    width: 350px;
+    height: 50px;
+    background-color: #10b981;
+    border: 2px solid #ddd;
+    border-radius:  6px;
+    margin: 100px;
+}
